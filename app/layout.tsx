@@ -7,6 +7,7 @@ const publicBase = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://example.github.io/pdf-tools"),
+  other: { "google-adsense-account": "ca-pub-8324276990886065" },
   title: { default: "Just PDF 小工具｜免費、安全、瀏覽器內完成", template: "%s｜Just PDF 小工具" },
   description: "12 款免費瀏覽器 PDF 工具：圖片與 WebP 雙向轉換、壓縮、合併、分割、密碼保護、解鎖與加浮水印。省去上傳等待，檔案不離開裝置。",
   openGraph: { type: "website", locale: "zh_TW", siteName: "Just PDF 小工具", images: [{ url: `${publicBase}/og.png`, width: 1536, height: 1024, alt: "Just PDF 小工具" }] },
