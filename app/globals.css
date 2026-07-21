@@ -166,3 +166,4 @@ body{background:#fff4f5;background-image:radial-gradient(circle at 15% 10%,rgba(
 :lang(ur){font-family:"Noto Sans Arabic","Noto Nastaliq Urdu","Segoe UI",sans-serif}
 :lang(bn){font-family:"Noto Sans Bengali","Nirmala UI",sans-serif}
 :lang(en),:lang(es),:lang(fr),:lang(de),:lang(pt),:lang(id),:lang(it),:lang(nl),:lang(pl),:lang(ru),:lang(tr),:lang(vi),:lang(sw){font-family:"Noto Sans",Arial,sans-serif}
+.ad-slot--live:before{display:none}.ad-slot--leaderboard>.adsbygoogle{height:auto;max-width:970px;min-height:90px}.ad-slot--rectangle>.adsbygoogle{height:auto;max-width:336px;min-height:280px}

@@ -9,6 +9,8 @@ import ToolWorkbench from "./tool-workbench";
 import ToolIconMark from "./tool-icon-mark";
 import AdBlockNotice from "./adblock-notice";
 import LocaleFont from "./locale-font";
+import AdSenseUnit from "./adsense-unit";
+import { ADSENSE_SLOTS } from "./adsense-config";
 
 function AmbientBackdrop(){
   return <div className="ambient-backdrop" aria-hidden="true"><i/><i/><i/></div>;
@@ -34,9 +36,11 @@ const relatedTools: Record<string,string[]> = {
 
 function AdSlot({locale,format,slot}:{locale:Locale;format:"leaderboard"|"rectangle";slot:string}){
   const isFooter=slot.endsWith("-footer");
+  const consentReady=process.env.NEXT_PUBLIC_ADSENSE_CONSENT_READY==="true";
+  const adSlotId=slot==="top-bar"?ADSENSE_SLOTS.header:slot==="article-mid"?ADSENSE_SLOTS.article:isFooter?ADSENSE_SLOTS.footer:ADSENSE_SLOTS.content;
   return (
-    <aside className={`ad-slot ad-slot--${format}${isFooter?" ad-slot--footer":""}`} style={isFooter?{marginTop:20,marginBottom:28}:undefined} data-ad-slot={slot} aria-label={locale==="zh"?"廣告":"Advertisement"}>
-      <div className="ad-placeholder"><span>{locale==="zh"?"廣告":"Advertisement"}</span><small>{format==="leaderboard"?"970 × 90":"336 × 280"}</small></div>
+    <aside className={`ad-slot ad-slot--${format}${isFooter?" ad-slot--footer":""}${consentReady?" ad-slot--live":""}`} style={isFooter?{marginTop:20,marginBottom:28}:undefined} data-ad-slot={slot} aria-label={locale==="zh"?"廣告":"Advertisement"}>
+      {consentReady?<AdSenseUnit slot={adSlotId} format={format==="leaderboard"?"horizontal":"rectangle"}/>:<div className="ad-placeholder"><span>{locale==="zh"?"廣告":"Advertisement"}</span><small>{format==="leaderboard"?"970 × 90":"336 × 280"}</small></div>}
       {slot==="top-bar"&&<AdBlockNotice locale={locale}/>}
     </aside>
   );
