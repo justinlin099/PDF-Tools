@@ -291,3 +291,9 @@ test("tool-count labels use a placeholder instead of the obsolete hardcoded coun
   const siteSource=await read("app/site-components.tsx");
   assert.match(siteSource,/\.replace\("\{count\}",localizedToolCount\)/);
 });
+
+test("homepage tool numbers stay two digits without producing 010",async()=>{
+  const siteSource=await read("app/site-components.tsx");
+  assert.match(siteSource,/String\(i\+1\)\.padStart\(2,"0"\)/);
+  assert.doesNotMatch(siteSource,/>0\{i\+1\}</);
+});

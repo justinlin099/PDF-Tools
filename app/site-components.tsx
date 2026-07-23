@@ -97,7 +97,7 @@ export function HomeView({locale}:{locale:Locale}){
       <AdSlot locale={locale} format="leaderboard" slot="home-top"/>
       <section className="tools-section" id="tools">
         <div className="section-heading"><div><span className="kicker">{t.all}</span><h2>{t.what}</h2></div><p>{t.hint}</p></div>
-        <div className="tool-grid">{tools.map((tool,i)=>{const c=getToolCopy(tool,locale);return <Link href={hrefFor(locale,tool.slug)} className={`tool-card tone-${tool.tone}`} key={tool.slug}><div className="tool-card-top"><ToolIconMark tool={tool}/><span className="arrow">↗</span></div><div><span className="tool-number">0{i+1}</span><h3>{c.name}</h3><p>{c.short}</p></div></Link>})}</div>
+        <div className="tool-grid">{tools.map((tool,i)=>{const c=getToolCopy(tool,locale);return <Link href={hrefFor(locale,tool.slug)} className={`tool-card tone-${tool.tone}`} key={tool.slug}><div className="tool-card-top"><ToolIconMark tool={tool}/><span className="arrow">↗</span></div><div><span className="tool-number">{String(i+1).padStart(2,"0")}</span><h3>{c.name}</h3><p>{c.short}</p></div></Link>})}</div>
       </section>
       <section className="trust-strip"><div><b>0</b><span>{t.noUpload}</span></div><div><b>100%</b><span>{t.local}</span></div><div><b>{tools.length}</b><span>{t.useful}</span></div></section>
       <section className="home-copy"><span className="kicker">{t.why}</span><h2>{t.privacyTitle}</h2><div className="feature-row"><article><span>01</span><h3>{t.privacy}</h3><p>{t.privacyText}</p></article><article><span>02</span><h3>{t.free}</h3><p>{t.freeText}</p></article><article><span>03</span><h3>{t.device}</h3><p>{t.deviceText}</p></article></div></section>
