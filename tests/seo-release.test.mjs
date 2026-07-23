@@ -276,6 +276,10 @@ test("privacy and terms are noindex, omitted from ads, and omitted from sitemap"
   assert.match(legalSource,/robots:\{index:isIndexable,follow:true\}/);
   assert.match(adsenseSource,/isAdFreePolicyPath\(pathname\)/);
   assert.match(rewardedSource,/isAdFreePolicyPath\(pathname\)/);
+  assert.doesNotMatch(adsenseSource,/from "next\/script"/);
+  assert.doesNotMatch(rewardedSource,/from "next\/script"/);
+  assert.match(adsenseSource,/document\.createElement\("script"\)/);
+  assert.match(rewardedSource,/document\.createElement\("script"\)/);
   assert.match(sitemapSource,/INDEXABLE_POLICY_PATHS/);
   assert.doesNotMatch(sitemapSource,/\["privacy","advertising","terms"\]/);
 });

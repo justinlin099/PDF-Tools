@@ -1,6 +1,6 @@
 "use client";
 
-import Script from "next/script";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { isAdFreePolicyPath } from "./ad-policy.mjs";
 import { ADSENSE_CLIENT } from "./adsense-config";
@@ -10,15 +10,24 @@ export default function AdSenseBootstrap() {
   const configuredClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
   const client = configuredClient && /^ca-pub-\d+$/.test(configuredClient) ? configuredClient : ADSENSE_CLIENT;
   const consentReady = process.env.NEXT_PUBLIC_ADSENSE_CONSENT_READY === "true";
-  if (isAdFreePolicyPath(pathname) || !consentReady) return null;
+  const enabled = consentReady && !isAdFreePolicyPath(pathname);
 
-  return (
-    <Script
-      id="adsense-bootstrap"
-      async
-      strategy="afterInteractive"
-      crossOrigin="anonymous"
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
-    />
-  );
+  useEffect(() => {
+    const id = "adsense-bootstrap";
+    const existing = document.getElementById(id);
+    if (!enabled) {
+      existing?.remove();
+      return;
+    }
+    if (existing) return;
+
+    const script = document.createElement("script");
+    script.id = id;
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
+    document.head.appendChild(script);
+  }, [client, enabled]);
+
+  return null;
 }
