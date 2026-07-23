@@ -26,7 +26,7 @@ function PrivacyContent({ locale }: { locale: LegalLocale }) {
     <h2>3. 廣告資料與 Cookie</h2><p>啟用廣告後，Google 與其他經授權的廣告技術供應商可能放置或讀取 Cookie，並使用網路信標、IP 位址或類似識別資訊，以提供、限制重複顯示、個人化、保護及衡量廣告。Google 可能依你的選擇與適用法律，使用你造訪本站及其他網站的相關資訊。</p>
     <h2>4. 同意與你的選擇</h2><p>在法律要求的地區，本站會透過 Google 認證的同意管理平台，在進行符合條件的廣告儲存或個人化前取得並記錄同意。你可以使用 Google 提供的「隱私權與 Cookie 設定」連結重新調整選擇，也可修改瀏覽器 Cookie 設定，或前往 <a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer">Google 我的廣告中心</a>管理個人化廣告。</p>
     <h2>5. 第三方服務</h2><ul><li><a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noreferrer">GitHub 隱私權聲明</a>：靜態網站代管。</li><li><a href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noreferrer">Google 隱私權政策</a>及<a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" target="_blank" rel="noreferrer">合作夥伴網站資料使用說明</a>：廣告、成效衡量、防止詐欺與獎勵式廣告。</li></ul>
-    <h2>6. 兒童、政策更新與聯絡方式</h2><p>本站是一般用途的文件工具，並非以兒童為主要對象。工具、廣告供應商或法規要求變更時，本政策可能更新；重大調整會反映於本頁。如有隱私問題，請透過 GitHub 聯絡網站經營者 <a href="https://github.com/JustinLin099" target="_blank" rel="noreferrer">JustinLin099</a>。</p>
+    <h2>6. 兒童、政策更新與聯絡方式</h2><p>本站是一般用途的 PDF 工具，並非以兒童為主要對象。工具、廣告供應商或法規要求變更時，本政策可能更新；重大調整會反映於本頁。如有隱私問題，請透過 GitHub 聯絡網站經營者 <a href="https://github.com/JustinLin099" target="_blank" rel="noreferrer">JustinLin099</a>。</p>
   </>;
 }
 
@@ -41,8 +41,8 @@ function AdvertisingContent({ locale }: { locale: LegalLocale }) {
   return <>
     <p className="legal-lead">廣告收入用來維持 PDF 工具免費提供。一般版位使用 Google AdSense；高解析解鎖則使用 Google Ad Manager 獎勵式廣告，並會與本站內容清楚區分。</p>
     <h2>廣告如何運作</h2><p>Google 與參與的廣告技術供應商可能使用網頁內容、由 IP 位址推估的概略位置、瀏覽器或裝置資訊，以及在你同意後的過往活動，選擇及衡量廣告。網站經營者不會取得你的 PDF 或圖片內容作為廣告目標設定資料。</p>
-    <h2>高解析獎勵式廣告</h2><p>點選高解析後，本站會先顯示清楚的自願參與說明。你同意後，Google Ad Manager 可能提供獎勵式廣告；只有在 Google 回傳獎勵完成事件後，才會於本次頁面期間解鎖高解析。拒絕、提早關閉或沒有廣告庫存時，仍可使用標準品質。廣告是否供應由 Google 決定，並不保證每次都會顯示。</p>
-    <h2>廣告獨立性與使用者責任</h2><p>廣告由第三方提供；廣告出現不代表 Just PDF 小工具或 JustinLin099 對廣告主及其商品服務背書。購買、註冊或提供資料前，請自行閱讀廣告主的條款與隱私權政策。請勿為了支持本站而刻意點擊廣告。</p>
+    <h2>高解析獎勵式廣告</h2><p>點選高解析後，本站會先顯示清楚的自願參與說明。你同意後，Google Ad Manager 可能提供獎勵式廣告；只有在 Google 回傳獎勵完成事件後，才會於本頁開啟期間解鎖高解析。拒絕、提早關閉或沒有廣告庫存時，仍可使用標準品質。廣告是否供應由 Google 決定，並不保證每次都會顯示。</p>
+    <h2>廣告獨立性與使用者責任</h2><p>廣告由第三方提供；廣告出現不代表 Just PDF 小工具或 JustinLin099 對廣告主及其商品服務背書。購買、註冊或提供資料前，請自行閱讀廣告主的條款與隱私權政策。請勿為了支持本站而刻意點選廣告。</p>
     <h2>廣告控制</h2><p>你可以前往 <a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer">Google 我的廣告中心</a>管理廣告個人化；適用同意訊息時，可透過 Google 提供的「隱私權與 Cookie 設定」連結撤回或更新同意。</p>
   </>;
 }
@@ -59,7 +59,7 @@ function TermsContent({ locale }: { locale: LegalLocale }) {
     <p className="legal-lead">使用 Just PDF 小工具即表示你同意本條款；若不同意，請停止使用本站。</p>
     <h2>允許的使用方式</h2><p>你只能處理自己擁有或已獲授權，且用途合法的檔案。不得使用本站侵害智慧財產權、隱私、機密或其他權利，也不得處理違法或有害內容。</p>
     <h2>檔案、備份與結果確認</h2><p>你必須自行對檔案及處理結果負責。請保留原始檔案備份，並在實際使用前確認輸出結果。瀏覽器轉檔或壓縮可能改變解析度、中繼資料、可選取文字、連結、表單、數位簽章、色彩或版面。</p>
-    <h2>不提供保證與責任限制</h2><p>本站依現況提供，功能可能調整或暫時無法使用。在適用法律允許的最大範圍內，網站經營者不提供任何保證，也不對檔案遺失、輸出損壞、利益損失或使用工具所產生的間接、附帶或衍生損害負責。</p>
+    <h2>不提供保證與責任限制</h2><p>本站依現況提供，功能可能調整或暫時無法使用。在適用法律允許的最大範圍內，網站經營者不提供任何保證，也不對檔案遺失、輸出檔損毀、利益損失或使用工具所產生的間接、附帶或衍生損害負責。</p>
     <h2>第三方服務與條款更新</h2><p>網站代管與廣告服務另受其供應商條款規範。本條款可能隨服務調整而更新；更新後繼續使用本站，視為接受新版條款。</p>
   </>;
 }

@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
+import { isAdFreePolicyPath } from "./ad-policy.mjs";
 import { ADSENSE_CLIENT } from "./adsense-config";
 
 export default function AdSenseBootstrap() {
@@ -9,9 +10,7 @@ export default function AdSenseBootstrap() {
   const configuredClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
   const client = configuredClient && /^ca-pub-\d+$/.test(configuredClient) ? configuredClient : ADSENSE_CLIENT;
   const consentReady = process.env.NEXT_PUBLIC_ADSENSE_CONSENT_READY === "true";
-  const isPrivacyPolicy = /(^|\/)privacy\/?$/.test(pathname);
-
-  if (isPrivacyPolicy || !consentReady) return null;
+  if (isAdFreePolicyPath(pathname) || !consentReady) return null;
 
   return (
     <Script

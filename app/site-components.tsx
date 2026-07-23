@@ -24,6 +24,13 @@ const toolModes = [
   ["pdf-to-jpg","jpg-to-pdf"], ["pdf-to-png","png-to-pdf"],
   ["pdf-to-webp","webp-to-pdf"], ["merge-pdf","split-pdf"],
   ["protect-pdf","unlock-pdf"], ["compress-pdf","watermark-pdf"],
+  ["image-to-pdf","pdf-to-jpg","pdf-to-png"],
+  ["organize-pdf","rotate-pdf"],
+  ["pdf-metadata-editor","pdf-to-text","ocr-pdf"],
+  ["pdf-page-screenshot","pdf-to-png"],
+  ["pdf-form-tools","sign-pdf"],
+  ["pdf-qr-barcode","watermark-pdf"],
+  ["compare-pdf","organize-pdf"],
 ];
 const relatedTools: Record<string,string[]> = {
   "pdf-to-jpg":["pdf-to-png","pdf-to-webp"], "jpg-to-pdf":["png-to-pdf","webp-to-pdf"],
@@ -32,6 +39,17 @@ const relatedTools: Record<string,string[]> = {
   "merge-pdf":["compress-pdf","protect-pdf"], "split-pdf":["compress-pdf","watermark-pdf"],
   "protect-pdf":["watermark-pdf","compress-pdf"], "unlock-pdf":["compress-pdf","merge-pdf"],
   "compress-pdf":["merge-pdf","split-pdf"], "watermark-pdf":["protect-pdf","merge-pdf"],
+  "image-to-pdf":["pdf-to-jpg","pdf-to-png","pdf-to-webp"],
+  "organize-pdf":["rotate-pdf","split-pdf","merge-pdf"],
+  "compare-pdf":["organize-pdf","pdf-to-text","pdf-page-screenshot"],
+  "pdf-form-tools":["sign-pdf","organize-pdf","protect-pdf"],
+  "sign-pdf":["pdf-form-tools","watermark-pdf","protect-pdf"],
+  "pdf-qr-barcode":["watermark-pdf","sign-pdf","organize-pdf"],
+  "ocr-pdf":["pdf-to-text","pdf-to-png","pdf-page-screenshot"],
+  "rotate-pdf":["organize-pdf","split-pdf","merge-pdf"],
+  "pdf-metadata-editor":["pdf-to-text","organize-pdf","protect-pdf"],
+  "pdf-to-text":["ocr-pdf","pdf-metadata-editor","compare-pdf"],
+  "pdf-page-screenshot":["pdf-to-png","pdf-to-jpg","ocr-pdf"],
 };
 
 function AdSlot({locale,format,slot}:{locale:Locale;format:"leaderboard"|"rectangle";slot:string}){
@@ -48,6 +66,8 @@ function AdSlot({locale,format,slot}:{locale:Locale;format:"leaderboard"|"rectan
 
 export function Header({locale,tool,path=""}:{locale:Locale;tool?:ToolInfo;path?:string}){
   const t=ui[locale];
+  const localizedToolCount=new Intl.NumberFormat(localeMeta[locale].htmlLang).format(tools.length);
+  const allToolsLabel=t.allTools.replace("{count}",localizedToolCount);
   const modes=tool?(toolModes.find(group=>group.includes(tool.slug))||[tool.slug]).flatMap(slug=>{const match=tools.find(candidate=>candidate.slug===slug);return match?[match]:[]}):[];
   const related=tool?(relatedTools[tool.slug]||[]).flatMap(slug=>{const match=tools.find(candidate=>candidate.slug===slug);return match?[match]:[]}):[];
   return (
@@ -57,7 +77,7 @@ export function Header({locale,tool,path=""}:{locale:Locale;tool?:ToolInfo;path?
         <div className="tool-mode-switch" aria-label={locale==="zh"?"切換工具模式":"Switch tool mode"}>{modes.map(mode=>mode.slug===tool.slug?<span className="active" aria-current="page" key={mode.slug}>{getToolCopy(mode,locale).name}</span>:<Link href={hrefFor(locale,mode.slug)} key={mode.slug}>{getToolCopy(mode,locale).name}</Link>)}</div>
         <div className="tool-related-links">{related.map(item=><Link href={hrefFor(locale,item.slug)} key={item.slug}>{getToolCopy(item,locale).name}</Link>)}</div>
         <a className="more-tools" href="#more-tools">{t.moreTools}</a><LanguageMenu locale={locale} path={tool.slug}/>
-      </nav>:<nav><Link href={hrefFor(locale,"#tools")}>{t.allTools}</Link><LanguageMenu locale={locale} path={path}/></nav>}
+      </nav>:<nav><Link href={hrefFor(locale,"#tools")}>{allToolsLabel}</Link><LanguageMenu locale={locale} path={path}/></nav>}
     </header>
   );
 }
@@ -79,7 +99,7 @@ export function HomeView({locale}:{locale:Locale}){
         <div className="section-heading"><div><span className="kicker">{t.all}</span><h2>{t.what}</h2></div><p>{t.hint}</p></div>
         <div className="tool-grid">{tools.map((tool,i)=>{const c=getToolCopy(tool,locale);return <Link href={hrefFor(locale,tool.slug)} className={`tool-card tone-${tool.tone}`} key={tool.slug}><div className="tool-card-top"><ToolIconMark tool={tool}/><span className="arrow">↗</span></div><div><span className="tool-number">0{i+1}</span><h3>{c.name}</h3><p>{c.short}</p></div></Link>})}</div>
       </section>
-      <section className="trust-strip"><div><b>0</b><span>{t.noUpload}</span></div><div><b>100%</b><span>{t.local}</span></div><div><b>12</b><span>{t.useful}</span></div></section>
+      <section className="trust-strip"><div><b>0</b><span>{t.noUpload}</span></div><div><b>100%</b><span>{t.local}</span></div><div><b>{tools.length}</b><span>{t.useful}</span></div></section>
       <section className="home-copy"><span className="kicker">{t.why}</span><h2>{t.privacyTitle}</h2><div className="feature-row"><article><span>01</span><h3>{t.privacy}</h3><p>{t.privacyText}</p></article><article><span>02</span><h3>{t.free}</h3><p>{t.freeText}</p></article><article><span>03</span><h3>{t.device}</h3><p>{t.deviceText}</p></article></div></section>
       <AdSlot locale={locale} format="leaderboard" slot="home-footer"/>
       <Footer locale={locale}/>
@@ -99,7 +119,7 @@ export function ToolView({tool,locale}:{tool:ToolInfo;locale:Locale}){
       </section>
       <AdSlot locale={locale} format="leaderboard" slot="tool-top"/>
       <article className="guide">
-        <div className="guide-grid"><section><span className="article-no">01</span><h3>{t.how}</h3><ol>{c.steps.map(x=><li key={x}>{x}</li>)}</ol></section><section><span className="article-no">02</span><h3>{t.tips}</h3><ul>{c.tips.map(x=><li key={x}>{x}</li>)}</ul></section></div>
+        <div className="guide-grid"><section><span className="article-no">01</span><h3>{t.how}</h3><ol>{c.steps.map((x,index)=><li id={`step-${index+1}`} key={x}>{x}</li>)}</ol></section><section><span className="article-no">02</span><h3>{t.tips}</h3><ul>{c.tips.map(x=><li key={x}>{x}</li>)}</ul></section></div>
         <AdSlot locale={locale} format="rectangle" slot="article-mid"/>
         <section className="faq"><span className="article-no">03</span><h3>{t.faq}</h3>{c.faq.map(x=><details key={x.q}><summary>{x.q}<span>＋</span></summary><p>{x.a}</p></details>)}</section>
       </article>

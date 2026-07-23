@@ -13,7 +13,9 @@ import {
   mergePdfFiles,
   parseSplitGroups,
   pdfLoadMessage,
+  qpdfCompressionArgs,
   safeScale,
+  shouldUseCompressedOutput,
 } from "../app/processing-helpers.mjs";
 
 const asFile = (name, bytes) => ({
@@ -45,6 +47,7 @@ test("safe render scaling respects pixel and browser dimension limits", () => {
   assert.equal(safeScale(1000, 1000, 1.6, 10_000_000), 1.6);
   assert.ok(safeScale(10000, 10000, 2.4, 10_000_000) <= Math.sqrt(0.1));
   assert.ok(safeScale(20000, 100, 2, 18_000_000) <= 8192 / 20000);
+  assert.ok(safeScale(100000, 100000, 2, 5_000_000) <= Math.sqrt(0.0005));
   assert.throws(() => safeScale(0, 100, 1, 10_000_000), /Invalid render dimensions/);
   assert.throws(() => safeScale(Infinity, 100, 1, 10_000_000), /Invalid render dimensions/);
 });
@@ -55,6 +58,21 @@ test("image PDF page sizing preserves aspect ratio and caps extreme dimensions",
   assert.equal(tall.height, 14400);
   assert.equal(tall.width / tall.height, 1 / 30);
   assert.throws(() => imagePageSize(-1, 500), /Invalid image dimensions/);
+});
+
+test("compression never replaces a smaller source with a larger result", () => {
+  assert.equal(shouldUseCompressedOutput(999, 1000), true);
+  assert.equal(shouldUseCompressedOutput(1000, 1000), false);
+  assert.equal(shouldUseCompressedOutput(1200, 1000), false);
+  assert.throws(() => shouldUseCompressedOutput(-1, 1000), /Invalid compression sizes/);
+  assert.throws(() => shouldUseCompressedOutput(100, 0), /Invalid compression sizes/);
+});
+
+test("lossless qpdf cleanup never flattens annotations or page contents", () => {
+  const args = qpdfCompressionArgs();
+  assert.equal(args.includes("--flatten-annotations=all"), false);
+  assert.equal(args.includes("--coalesce-contents"), false);
+  assert.deepEqual(args.slice(-3), ["--", "input.pdf", "compressed.pdf"]);
 });
 
 test("memory and encrypted PDF errors are classified without leaking technical details", () => {
@@ -106,6 +124,7 @@ test("split grouping covers every page, fixed batches, and explicit ranges", () 
   assert.deepEqual(parseSplitGroups("each", "", 2, 3, "zh"), [[0], [1], [2]]);
   assert.deepEqual(parseSplitGroups("every", "", 2, 5, "zh"), [[0, 1], [2, 3], [4]]);
   assert.deepEqual(parseSplitGroups("ranges", "1-3, 5, 8-10", 2, 10, "en"), [[0, 1, 2], [4], [7, 8, 9]]);
+  assert.deepEqual(parseSplitGroups("extract", "1-3, 5, 2", 2, 10, "en"), [[0, 1, 2, 4]]);
 });
 
 test("split grouping rejects empty, reversed, decimal, out-of-range, and zero-size inputs", () => {

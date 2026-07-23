@@ -41,3 +41,8 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+/.projects/
+/.pnpm-store/
+/.test-build/
+*.tsbuildinfo
+/tmp/

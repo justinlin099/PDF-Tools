@@ -11,6 +11,9 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    ".projects/**",
+    ".pnpm-store/**",
+    "tmp/**",
     // Third-party qpdf WebAssembly runtime copied verbatim during prebuild.
     "public/qpdf/**",
     "next-env.d.ts",

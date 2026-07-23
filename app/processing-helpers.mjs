@@ -19,7 +19,7 @@ export function safeScale(width, height, requested, maxCanvasPixels) {
   }
   const pixelScale = Math.sqrt(maxCanvasPixels / (width * height));
   const dimensionScale = 8192 / Math.max(width, height);
-  return Math.max(0.25, Math.min(requested, pixelScale, dimensionScale));
+  return Math.min(requested, pixelScale, dimensionScale);
 }
 
 export function imagePageSize(width, height, maximumDimension = 14400) {
@@ -28,6 +28,17 @@ export function imagePageSize(width, height, maximumDimension = 14400) {
   }
   const scale = Math.min(1, maximumDimension / width, maximumDimension / height);
   return { width: width * scale, height: height * scale };
+}
+
+export function shouldUseCompressedOutput(outputSize, inputSize) {
+  if (![outputSize, inputSize].every(Number.isFinite) || outputSize < 0 || inputSize <= 0) {
+    throw new Error("Invalid compression sizes");
+  }
+  return outputSize < inputSize;
+}
+
+export function qpdfCompressionArgs() {
+  return ["--object-streams=generate", "--compress-streams=y", "--", "input.pdf", "compressed.pdf"];
 }
 
 export function isMemoryError(error) {
@@ -106,7 +117,7 @@ export function parseSplitGroups(mode, ranges, every, pageCount, locale) {
     for (let start = 0; start < pageCount; start += every) groups.push(Array.from({ length: Math.min(every, pageCount - start) }, (_, offset) => start + offset));
     return groups;
   }
-  if (mode !== "ranges" || typeof ranges !== "string" || !ranges.trim()) throw rangeError();
+  if ((mode !== "ranges" && mode !== "extract") || typeof ranges !== "string" || !ranges.trim()) throw rangeError();
   const groups = [];
   for (const token of ranges.split(",").map(value => value.trim())) {
     if (!/^\d+(?:\s*-\s*\d+)?$/.test(token)) throw rangeError();
@@ -115,5 +126,6 @@ export function parseSplitGroups(mode, ranges, every, pageCount, locale) {
     if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || end > pageCount) throw rangeError();
     groups.push(Array.from({ length: end - start + 1 }, (_, offset) => start - 1 + offset));
   }
+  if (mode === "extract") return [[...new Set(groups.flat())]];
   return groups;
 }
